@@ -461,7 +461,7 @@ export const PRODUCTS: Product[] = [
     category: 'Darkroom',
     shortDescription: 'Two-bath C-41 color negative home developing chemistry yielding up to 24 rolls at standard bath temps.',
     images: [
-      'https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80',
       'https://images.unsplash.com/photo-1564466809058-bf4114d55352?auto=format&fit=crop&w=900&q=80',
     ],
     variants: [

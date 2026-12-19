@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
+import { RefreshCw } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   FilterSortBar,
@@ -8,11 +9,16 @@ import {
   type PriceRangePreset,
 } from '../components/listing/FilterSortBar';
 import { ProductCard } from '../components/listing/ProductCard';
+import { VariantSheet } from '../components/listing/VariantSheet';
+import { EmptyState } from '../components/ui/EmptyState';
+import { SkeletonCard } from '../components/ui/SkeletonCard';
 import { useToast } from '../components/ui/toastContext';
 import { PRODUCTS } from '../data/products';
-import { getDefaultVariant, queryCatalog, type SortOption } from '../domain/catalog';
+import { queryCatalog, type SortOption } from '../domain/catalog';
 import { useStore } from '../store/useStore';
-import type { Product } from '../types/store';
+import type { Product, ProductVariant } from '../types/store';
+
+const HYDRATION_MS = 450;
 
 const gridContainerVariants = {
   hidden: { opacity: 1 },
@@ -48,12 +54,35 @@ export function ListingPage() {
 
   const wishlistIds = useStore((state) => state.wishlistIds);
   const toggleWishlist = useStore((state) => state.toggleWishlist);
-  const addToBag = useStore((state) => state.addToBag);
 
+  const [isLoading, setIsLoading] = useState(true);
   const [category, setCategory] = useState<CategoryFilter>('All');
   const [priceRange, setPriceRange] = useState<PriceRangePreset>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<SortOption>('featured');
+  const [activeProduct, setActiveProduct] = useState<Product | null>(null);
+  const loadingTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    loadingTimerRef.current = window.setTimeout(() => {
+      setIsLoading(false);
+    }, HYDRATION_MS);
+    return () => {
+      if (loadingTimerRef.current !== null) {
+        window.clearTimeout(loadingTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleReplayLoading = () => {
+    if (loadingTimerRef.current !== null) {
+      window.clearTimeout(loadingTimerRef.current);
+    }
+    setIsLoading(true);
+    loadingTimerRef.current = window.setTimeout(() => {
+      setIsLoading(false);
+    }, HYDRATION_MS);
+  };
 
   const wishlistOnly = searchParams.get('wishlist') === '1';
 
@@ -106,24 +135,22 @@ export function ListingPage() {
     }
   };
 
-  const handleSelectProduct = (product: Product) => {
-    const defaultVariant = getDefaultVariant(product);
-    if (!defaultVariant || !defaultVariant.inStock) {
-      pushToast({
-        tone: 'info',
-        message: `${product.brand} ${product.name} is currently out of stock`,
-      });
-      return;
-    }
+  const handleCloseVariants = useCallback(() => {
+    setActiveProduct(null);
+  }, []);
 
-    addToBag(product.id, defaultVariant.id, 1);
-    pushToast({
-      tone: 'success',
-      message: `Added ${product.brand} ${product.name} (${defaultVariant.label}) to bag`,
-      actionLabel: 'View Bag',
-      onAction: () => navigate('/bag'),
-    });
-  };
+  const handleVariantAdded = useCallback(
+    (product: Product, variant: ProductVariant, quantity: number) => {
+      const qtyPrefix = quantity > 1 ? `${quantity}× ` : '';
+      pushToast({
+        tone: 'success',
+        message: `Added ${qtyPrefix}${product.brand} ${product.name} (${variant.label}) to bag`,
+        actionLabel: 'View Bag',
+        onAction: () => navigate('/bag'),
+      });
+    },
+    [navigate, pushToast]
+  );
 
   const gridKey = `${category}-${priceRange}-${sortBy}-${wishlistOnly ? 'w' : 'a'}`;
 
@@ -144,9 +171,27 @@ export function ListingPage() {
             </span>
           </div>
 
-          <span className="font-tabular text-[11px] font-medium tracking-[0.08em] text-[#111111] uppercase">
-            {`${visibleProducts.length} ${visibleProducts.length === 1 ? 'Item' : 'Items'}`}
-          </span>
+          <div className="flex items-center gap-3">
+            <span className="font-tabular text-[11px] font-medium tracking-[0.08em] text-[#111111] uppercase">
+              {isLoading
+                ? 'Loading...'
+                : `${visibleProducts.length} ${visibleProducts.length === 1 ? 'Item' : 'Items'}`}
+            </span>
+
+            <button
+              type="button"
+              onClick={handleReplayLoading}
+              disabled={isLoading}
+              className="inline-flex min-h-[32px] items-center gap-1.5 rounded-md border border-[#111111]/[0.1] bg-[#FFFFFF] px-2.5 text-[11px] font-medium text-[#5C5A55] transition-colors duration-150 hover:border-[#111111]/[0.24] hover:bg-[#F2EFE9] hover:text-[#111111] disabled:opacity-50 whitespace-nowrap"
+              title="Preview skeleton loading state"
+            >
+              <RefreshCw
+                className={`h-3 w-3 ${isLoading ? 'animate-spin' : ''}`}
+                strokeWidth={1.5}
+              />
+              <span className="hidden sm:inline">Skeleton preview</span>
+            </button>
+          </div>
         </div>
 
         <div className="mt-2.5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
@@ -173,26 +218,23 @@ export function ListingPage() {
         onResetFilters={handleResetFilters}
       />
 
-      {/* Product Grid */}
+      {/* Catalog Grid / Skeleton Loaders / Empty State */}
       <section aria-label="Product catalog" className="mt-6">
-        {visibleProducts.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-lg border border-[#111111]/[0.09] bg-[#FFFFFF] px-6 py-16 text-center">
-            <h2 className="font-serif text-[26px] leading-tight text-[#111111]">
-              {wishlistOnly ? 'No saved items yet' : 'No matching items found'}
-            </h2>
-            <p className="mt-2 max-w-md text-[14px] leading-relaxed text-[#5C5A55]">
-              {searchQuery.trim().length > 0
-                ? `No catalog entries matched “${searchQuery.trim()}”. Try adjusting your search or clearing filters.`
-                : 'Try adjusting your category or price filters to view more analog supplies.'}
-            </p>
-            <button
-              type="button"
-              onClick={handleResetFilters}
-              className="mt-6 inline-flex min-h-[44px] items-center rounded-lg bg-[#111111] px-5 text-[13px] font-medium text-[#FFFFFF] transition-colors duration-150 hover:bg-[#262626]"
-            >
-              Reset filters
-            </button>
+        {isLoading ? (
+          <div
+            aria-label="Loading products"
+            className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4"
+          >
+            {Array.from({ length: 8 }).map((_, idx) => (
+              <SkeletonCard key={idx} />
+            ))}
           </div>
+        ) : visibleProducts.length === 0 ? (
+          <EmptyState
+            searchQuery={searchQuery}
+            wishlistOnly={wishlistOnly}
+            onClearFilters={handleResetFilters}
+          />
         ) : (
           <motion.div
             key={gridKey}
@@ -207,12 +249,19 @@ export function ListingPage() {
                 product={product}
                 isWishlisted={wishlistSet.has(product.id)}
                 onToggleWishlist={handleToggleWishlist}
-                onOpenVariants={handleSelectProduct}
+                onOpenVariants={setActiveProduct}
               />
             ))}
           </motion.div>
         )}
       </section>
+
+      {/* Responsive Variant Picker Bottom Sheet / Modal */}
+      <VariantSheet
+        product={activeProduct}
+        onClose={handleCloseVariants}
+        onAdded={handleVariantAdded}
+      />
     </div>
   );
 }

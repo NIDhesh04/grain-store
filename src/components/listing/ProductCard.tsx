@@ -38,6 +38,9 @@ function formatVariantCountLabel(variants: readonly ProductVariant[]): string {
   const count = variants.length;
   const rawAttr = (variants[0]?.attributeName || 'Option').toLowerCase();
   if (count === 1) return `1 ${rawAttr}`;
+  if (rawAttr.endsWith('y') && !/[aeiou]y$/.test(rawAttr)) {
+    return `${count} ${rawAttr.slice(0, -1)}ies`;
+  }
   if (rawAttr.endsWith('sh') || rawAttr.endsWith('ch') || rawAttr.endsWith('s')) {
     return `${count} ${rawAttr}es`;
   }
