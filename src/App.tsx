@@ -1,6 +1,7 @@
 import { MotionConfig } from 'framer-motion';
 import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell';
+import { ListingPage } from './pages/ListingPage';
 
 interface RoutePlaceholderProps {
   screenCode: string;
@@ -64,16 +65,7 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route element={<AppShell />}>
-            <Route
-              path="/"
-              element={
-                <RoutePlaceholder
-                  screenCode="SCREEN 01 · /"
-                  title="Analog Catalog"
-                  description="Product listing grid, filters, search, and variant sheet will mount here."
-                />
-              }
-            />
+            <Route path="/" element={<ListingPage />} />
             <Route
               path="/bag"
               element={
