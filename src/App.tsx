@@ -1,6 +1,7 @@
 import { MotionConfig } from 'framer-motion';
 import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell';
+import { BagPage } from './pages/BagPage';
 import { ListingPage } from './pages/ListingPage';
 
 interface RoutePlaceholderProps {
@@ -66,16 +67,7 @@ export default function App() {
         <Routes>
           <Route element={<AppShell />}>
             <Route path="/" element={<ListingPage />} />
-            <Route
-              path="/bag"
-              element={
-                <RoutePlaceholder
-                  screenCode="SCREEN 02 · /bag"
-                  title="Shopping Bag"
-                  description="Bag items, inline variant switcher, free-delivery bar, and price breakdown will mount here."
-                />
-              }
-            />
+            <Route path="/bag" element={<BagPage />} />
             <Route
               path="/coupons"
               element={
