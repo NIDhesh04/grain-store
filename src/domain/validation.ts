@@ -32,6 +32,12 @@ export const UPI_REGEX = /^[a-zA-Z0-9._-]{2,256}@[a-zA-Z]{2,64}$/;
 export const UPI_QUICK_APPS = ['Google Pay', 'PhonePe', 'Paytm'] as const;
 export type UpiQuickApp = (typeof UPI_QUICK_APPS)[number];
 
+export const SAVED_MOCK_CARD = {
+  label: 'Visa •••• 4242',
+  expiry: '08/28',
+  network: 'VISA' as const,
+};
+
 export const FAIL_UPI_ID = 'fail@upi';
 export const FAIL_UPI_ERROR_MESSAGE =
   'Payment declined by bank for fail@upi. Check your UPI app or try another method.';
