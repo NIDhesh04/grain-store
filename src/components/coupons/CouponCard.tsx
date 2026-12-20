@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, ChevronDown, Copy, Lock } from 'lucide-react';
+import { Check, ChevronDown, Copy, Lock, Sparkles } from 'lucide-react';
 import { formatCouponDate } from '../../domain/coupons';
 import { formatInr } from '../../domain/currency';
 import { cn } from '../../lib/cn';
@@ -10,11 +10,50 @@ export interface CouponCardProps {
   evaluation: CouponEvaluation;
   isApplied: boolean;
   onApply: (code: string) => void;
+  onCopied?: (code: string) => void;
 }
 
-export function CouponCard({ evaluation, isApplied, onApply }: CouponCardProps) {
+async function copyTextToClipboard(text: string): Promise<boolean> {
+  if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fall through to textarea fallback when Clipboard API is restricted
+    }
+  }
+
+  if (typeof document !== 'undefined') {
+    try {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(textarea);
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+
+  return false;
+}
+
+export function CouponCard({
+  evaluation,
+  isApplied,
+  onApply,
+  onCopied,
+}: CouponCardProps) {
   const { coupon, isEligible, discountAmount, unavailableReason, isBestOffer } =
     evaluation;
+
+  const termsButtonId = useId();
+  const termsPanelId = useId();
 
   const [termsOpen, setTermsOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -29,21 +68,17 @@ export function CouponCard({ evaluation, isApplied, onApply }: CouponCardProps) 
   }, []);
 
   const handleCopy = async () => {
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(coupon.code);
-      }
-    } catch {
-      // Clipboard API may be restricted in non-secure contexts; still confirm copy state cleanly
-    }
+    await copyTextToClipboard(coupon.code);
     setCopied(true);
+    onCopied?.(coupon.code);
     if (copyTimerRef.current !== null) {
       window.clearTimeout(copyTimerRef.current);
     }
-    copyTimerRef.current = window.setTimeout(() => setCopied(false), 1500);
+    copyTimerRef.current = window.setTimeout(() => setCopied(false), 1800);
   };
 
   const formattedExpiry = formatCouponDate(coupon.expiresAt);
+  const isHighlightedBestOffer = isEligible && isBestOffer;
 
   return (
     <article
@@ -52,13 +87,15 @@ export function CouponCard({ evaluation, isApplied, onApply }: CouponCardProps) 
         isEligible
           ? isApplied
             ? 'border-[#15803D]/40 bg-[#FFFFFF]'
-            : 'border-[#111111]/[0.11] bg-[#FFFFFF] hover:border-[#111111]/[0.26]'
+            : isHighlightedBestOffer
+              ? 'border-[#D9381E]/30 bg-[#FFFFFF] shadow-[0_6px_20px_rgba(217,56,30,0.06)] hover:border-[#D9381E]/50'
+              : 'border-[#111111]/[0.11] bg-[#FFFFFF] hover:border-[#111111]/[0.26]'
           : 'border-dashed border-[#111111]/[0.16] bg-[#EFECE4]/60 opacity-80'
       )}
     >
-      {/* Subtle 2px top accent hairline on Best Offer */}
-      {isEligible && isBestOffer && (
-        <div aria-hidden="true" className="h-[2px] w-full bg-[#D9381E]" />
+      {/* Top vermilion hairline accent on Best Offer */}
+      {isHighlightedBestOffer && (
+        <div aria-hidden="true" className="h-[2.5px] w-full bg-[#D9381E]" />
       )}
 
       {/* Top Ticket Stub: Monospace Code + Copy + Best Offer / Applied Status */}
@@ -68,7 +105,9 @@ export function CouponCard({ evaluation, isApplied, onApply }: CouponCardProps) 
             className={cn(
               'font-tabular inline-flex items-center rounded border px-2.5 py-1 text-[13px] font-semibold tracking-[0.08em]',
               isEligible
-                ? 'border-[#111111]/[0.16] bg-[#F7F5F0] text-[#111111]'
+                ? isHighlightedBestOffer
+                  ? 'border-[#D9381E]/30 bg-[#FFF5F2] text-[#111111]'
+                  : 'border-[#111111]/[0.16] bg-[#F7F5F0] text-[#111111]'
                 : 'border-[#111111]/[0.12] bg-[#EFECE4] text-[#5C5A55]'
             )}
           >
@@ -79,13 +118,22 @@ export function CouponCard({ evaluation, isApplied, onApply }: CouponCardProps) 
             type="button"
             whileTap={{ scale: 0.96 }}
             onClick={handleCopy}
-            aria-label={`Copy coupon code ${coupon.code}`}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-[#111111]/[0.09] bg-[#FFFFFF] px-2.5 text-[11.5px] font-medium text-[#5C5A55] transition-colors duration-150 hover:border-[#111111]/[0.22] hover:bg-[#F2EFE9] hover:text-[#111111] whitespace-nowrap"
+            aria-label={
+              copied
+                ? `Copied coupon code ${coupon.code}`
+                : `Copy coupon code ${coupon.code}`
+            }
+            className={cn(
+              'inline-flex min-h-[44px] items-center gap-1.5 rounded-md border px-3 text-[12px] font-medium transition-colors duration-150 whitespace-nowrap sm:min-h-[36px] sm:px-2.5 sm:text-[11.5px]',
+              copied
+                ? 'border-[#15803D]/30 bg-[#ECFDF5] text-[#15803D]'
+                : 'border-[#111111]/[0.09] bg-[#FFFFFF] text-[#5C5A55] hover:border-[#111111]/[0.22] hover:bg-[#F2EFE9] hover:text-[#111111]'
+            )}
           >
             {copied ? (
               <>
                 <Check className="h-3.5 w-3.5 text-[#15803D]" strokeWidth={1.75} />
-                <span className="text-[#15803D]">Copied</span>
+                <span>Copied</span>
               </>
             ) : (
               <>
@@ -95,9 +143,14 @@ export function CouponCard({ evaluation, isApplied, onApply }: CouponCardProps) 
             )}
           </motion.button>
 
-          {isEligible && isBestOffer && (
-            <span className="font-tabular rounded bg-[#D9381E]/10 px-2 py-0.5 text-[10.5px] font-semibold tracking-[0.08em] text-[#D9381E] uppercase">
-              BEST OFFER
+          <span className="sr-only" aria-live="polite">
+            {copied ? `Coupon code ${coupon.code} copied to clipboard` : ''}
+          </span>
+
+          {isHighlightedBestOffer && (
+            <span className="font-tabular inline-flex items-center gap-1 rounded border border-[#D9381E]/20 bg-[#D9381E]/[0.09] px-2 py-0.5 text-[10.5px] font-semibold tracking-[0.08em] text-[#D9381E] uppercase">
+              <Sparkles className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
+              <span>Best offer</span>
             </span>
           )}
         </div>
@@ -118,7 +171,7 @@ export function CouponCard({ evaluation, isApplied, onApply }: CouponCardProps) 
               className={cn(
                 'inline-flex min-h-[44px] items-center justify-center rounded-lg px-5 text-[13px] font-medium transition-colors duration-150 whitespace-nowrap',
                 isEligible
-                  ? isBestOffer
+                  ? isHighlightedBestOffer
                     ? 'bg-[#D9381E] text-[#FFFFFF] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] hover:bg-[#BF2E16]'
                     : 'bg-[#111111] text-[#FFFFFF] shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] hover:bg-[#262626]'
                   : 'cursor-not-allowed border border-[#111111]/[0.1] bg-[#EFECE4] text-[#5C5A55]'
@@ -178,10 +231,12 @@ export function CouponCard({ evaluation, isApplied, onApply }: CouponCardProps) 
           </div>
 
           <button
+            id={termsButtonId}
             type="button"
             aria-expanded={termsOpen}
+            aria-controls={termsPanelId}
             onClick={() => setTermsOpen((prev) => !prev)}
-            className="inline-flex min-h-[36px] items-center gap-1 rounded-md px-2 text-[12px] font-medium text-[#5C5A55] transition-colors duration-150 hover:bg-[#F2EFE9] hover:text-[#111111] whitespace-nowrap"
+            className="inline-flex min-h-[44px] items-center gap-1 rounded-md px-2.5 text-[12px] font-medium text-[#5C5A55] transition-colors duration-150 hover:bg-[#F2EFE9] hover:text-[#111111] whitespace-nowrap sm:min-h-[36px] sm:px-2"
           >
             <span>{termsOpen ? 'Hide terms' : 'View terms'}</span>
             <ChevronDown
@@ -190,14 +245,18 @@ export function CouponCard({ evaluation, isApplied, onApply }: CouponCardProps) 
                 termsOpen && 'rotate-180'
               )}
               strokeWidth={1.5}
+              aria-hidden="true"
             />
           </button>
         </div>
 
-        {/* Smooth Expandable Terms Accordion */}
+        {/* Accessible Expandable Terms Accordion */}
         <AnimatePresence initial={false}>
           {termsOpen && (
             <motion.div
+              id={termsPanelId}
+              role="region"
+              aria-labelledby={termsButtonId}
               key="terms"
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}

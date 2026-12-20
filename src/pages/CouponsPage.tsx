@@ -81,6 +81,13 @@ export function CouponsPage() {
     navigate('/bag');
   };
 
+  const handleCardCopy = (code: string) => {
+    pushToast({
+      tone: 'info',
+      message: `Copied ${code} to clipboard`,
+    });
+  };
+
   return (
     <div className="mx-auto w-full max-w-4xl px-4 pt-6 pb-12 sm:px-6 sm:pt-8 lg:px-8">
       {/* Top Context Header */}
@@ -198,6 +205,7 @@ export function CouponsPage() {
                 evaluation={evaluation}
                 isApplied={appliedCouponCode === evaluation.coupon.code}
                 onApply={handleCardApply}
+                onCopied={handleCardCopy}
               />
             ))}
           </div>
@@ -227,6 +235,7 @@ export function CouponsPage() {
                 evaluation={evaluation}
                 isApplied={false}
                 onApply={handleCardApply}
+                onCopied={handleCardCopy}
               />
             ))}
           </div>
