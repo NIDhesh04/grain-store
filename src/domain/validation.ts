@@ -361,3 +361,39 @@ export function validateAddressDraft(
 
   return errors;
 }
+
+/**
+ * Generates a human-readable GRAIN order ID (e.g., "GRN-2026-847291").
+ */
+export function generateOrderId(referenceDate: Date = new Date()): string {
+  const year = referenceDate.getFullYear();
+  const suffix = String(Math.floor(100000 + Math.random() * 900000));
+  return `GRN-${year}-${suffix}`;
+}
+
+/**
+ * Computes an estimated Indian delivery date 4 dispatch days ahead (skipping Sundays).
+ */
+export function computeEstimatedDeliveryDate(
+  referenceDate: Date = new Date(),
+  dispatchDays: number = 4
+): string {
+  const target = new Date(
+    referenceDate.getFullYear(),
+    referenceDate.getMonth(),
+    referenceDate.getDate()
+  );
+  let added = 0;
+  while (added < dispatchDays) {
+    target.setDate(target.getDate() + 1);
+    if (target.getDay() !== 0) {
+      added += 1;
+    }
+  }
+  return new Intl.DateTimeFormat('en-IN', {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  }).format(target);
+}

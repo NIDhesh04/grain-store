@@ -51,7 +51,7 @@ export interface PaymentFieldErrors {
 }
 
 export interface PaymentTabsProps {
-  selectedMethod: PaymentMethodType;
+  selectedMethod: PaymentMethodType | null;
   amountPayable: number;
   formState: PaymentFormState;
   errors: PaymentFieldErrors;
