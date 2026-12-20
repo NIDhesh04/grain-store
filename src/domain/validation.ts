@@ -397,3 +397,23 @@ export function computeEstimatedDeliveryDate(
     year: 'numeric',
   }).format(target);
 }
+
+/**
+ * Formats an ISO timestamp cleanly in Indian Standard Time for dispatch receipts.
+ */
+export function formatIstDateTime(isoString: string): string {
+  const date = new Date(isoString);
+  if (Number.isNaN(date.getTime())) {
+    return isoString;
+  }
+  const formatted = new Intl.DateTimeFormat('en-IN', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+    timeZone: 'Asia/Kolkata',
+  }).format(date);
+  return `${formatted} IST`;
+}

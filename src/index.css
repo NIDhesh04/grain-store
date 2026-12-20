@@ -13,6 +13,8 @@
   --color-muted: #5C5A55;
   --color-vermilion: #D9381E;
   --color-vermilion-hover: #BF2E16;
+  --color-emerald: #15803D;
+  --color-emerald-tint: #ECFDF5;
 }
 
 @layer base {
@@ -93,5 +95,17 @@
   }
   html {
     scroll-behavior: auto;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+  }
+  header,
+  .no-print {
+    display: none !important;
   }
 }

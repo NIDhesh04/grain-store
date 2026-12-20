@@ -381,6 +381,10 @@ export function CheckoutPage() {
     selectedAddress !== null &&
     activeMethod !== null;
 
+  if (lines.length === 0) {
+    return null;
+  }
+
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pt-6 pb-8 sm:px-6 sm:pt-8 lg:px-8">
       {/* Calm Utility Header */}
