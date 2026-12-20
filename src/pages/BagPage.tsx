@@ -208,11 +208,19 @@ export function BagPage() {
     const line = lines.find((entry) => entry.item.lineKey === lineKey);
     removeFromBag(lineKey);
     if (line) {
+      const itemLabel = `${line.product.brand} ${line.product.name}`;
       pushToast({
         tone: 'info',
-        message: `Removed ${line.product.brand} ${line.product.name} from bag`,
+        message: `Removed ${itemLabel} from bag`,
         actionLabel: 'Undo',
-        onAction: () => undoRemove(),
+        durationMs: 5000,
+        onAction: () => {
+          undoRemove();
+          pushToast({
+            tone: 'success',
+            message: `Restored ${itemLabel} to bag`,
+          });
+        },
       });
     }
   };
@@ -221,11 +229,19 @@ export function BagPage() {
     const line = lines.find((entry) => entry.item.lineKey === lineKey);
     moveToWishlist(lineKey);
     if (line) {
+      const itemLabel = `${line.product.brand} ${line.product.name}`;
       pushToast({
         tone: 'info',
-        message: `Moved ${line.product.brand} ${line.product.name} to wishlist`,
+        message: `Moved ${itemLabel} to wishlist`,
         actionLabel: 'Undo',
-        onAction: () => undoRemove(),
+        durationMs: 5000,
+        onAction: () => {
+          undoRemove();
+          pushToast({
+            tone: 'success',
+            message: `Restored ${itemLabel} to bag`,
+          });
+        },
       });
     }
   };

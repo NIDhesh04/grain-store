@@ -6,6 +6,7 @@ export interface ToastMessage {
   tone?: 'success' | 'info';
   actionLabel?: string;
   onAction?: () => void;
+  durationMs?: number;
 }
 
 export interface ToastContextValue {

@@ -33,10 +33,11 @@ export function AppShell() {
   const pushToast = useCallback(
     (toast: Omit<ToastMessage, 'id'>) => {
       const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+      const ttl = toast.durationMs ?? TOAST_TTL_MS;
       setToasts((prev) => [...prev.slice(-2), { ...toast, id }]);
       const timerId = window.setTimeout(() => {
         dismissToast(id);
-      }, TOAST_TTL_MS);
+      }, ttl);
       timersRef.current.set(id, timerId);
     },
     [dismissToast]
