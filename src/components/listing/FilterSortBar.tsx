@@ -131,7 +131,7 @@ export function FilterSortBar({
               type="button"
               onClick={() => onSearchChange('')}
               aria-label="Clear search query"
-              className="absolute top-1/2 right-0.5 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-md text-[#5C5A55] transition-colors duration-150 hover:bg-[#111111]/[0.06] hover:text-[#111111]"
+              className="absolute top-1/2 right-0 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-md text-[#5C5A55] transition-colors duration-150 hover:bg-[#111111]/[0.06] hover:text-[#111111]"
             >
               <X className="h-4 w-4" strokeWidth={1.5} />
             </button>
@@ -181,7 +181,7 @@ export function FilterSortBar({
               id="catalog-sort"
               value={filters.sortBy}
               onChange={(e) => onSortChange(e.target.value as SortOption)}
-              className="h-10 w-full cursor-pointer appearance-none rounded-lg border border-[#111111]/[0.11] bg-[#FFFFFF] pr-9 pl-3 text-[13px] font-medium text-[#111111] transition-colors duration-150 hover:border-[#111111]/[0.24] hover:bg-[#F2EFE9]"
+              className="h-11 w-full cursor-pointer appearance-none rounded-lg border border-[#111111]/[0.11] bg-[#FFFFFF] pr-9 pl-3 text-[13px] font-medium text-[#111111] transition-colors duration-150 hover:border-[#111111]/[0.24] hover:bg-[#F2EFE9]"
             >
               {SORT_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -236,7 +236,7 @@ export function FilterSortBar({
           <button
             type="button"
             onClick={onResetFilters}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md px-2.5 text-[12px] font-medium text-[#D9381E] transition-colors duration-150 hover:bg-[#D9381E]/[0.08] whitespace-nowrap"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md px-2.5 text-[12px] font-medium text-[#D9381E] transition-colors duration-150 hover:bg-[#D9381E]/[0.08] whitespace-nowrap"
           >
             <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
             Reset filters

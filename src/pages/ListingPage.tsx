@@ -182,7 +182,7 @@ export function ListingPage() {
               type="button"
               onClick={handleReplayLoading}
               disabled={isLoading}
-              className="inline-flex min-h-[32px] items-center gap-1.5 rounded-md border border-[#111111]/[0.1] bg-[#FFFFFF] px-2.5 text-[11px] font-medium text-[#5C5A55] transition-colors duration-150 hover:border-[#111111]/[0.24] hover:bg-[#F2EFE9] hover:text-[#111111] disabled:opacity-50 whitespace-nowrap"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-[#111111]/[0.1] bg-[#FFFFFF] px-3 text-[11px] font-medium text-[#5C5A55] transition-colors duration-150 hover:border-[#111111]/[0.24] hover:bg-[#F2EFE9] hover:text-[#111111] disabled:opacity-50 whitespace-nowrap"
               title="Preview skeleton loading state"
             >
               <RefreshCw

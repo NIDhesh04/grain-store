@@ -348,6 +348,7 @@ export function PaymentTabs({
                             {errors.upiId ? (
                               <p
                                 id={`${idPrefix}-upi-err`}
+                                role="alert"
                                 className="mt-1.5 text-[12px] text-[#B91C1C]"
                               >
                                 {errors.upiId}
@@ -370,7 +371,11 @@ export function PaymentTabs({
 
                       {/* 2. CREDIT / DEBIT CARD PANEL */}
                       {method.id === 'CARD' && (
-                        <div className="space-y-3.5">
+                        <div
+                          role="radiogroup"
+                          aria-label="Choose saved card or enter a new card"
+                          className="space-y-3.5"
+                        >
                           {/* Saved Masked Card Quick-Select */}
                           <div
                             className={cn(
@@ -382,6 +387,8 @@ export function PaymentTabs({
                           >
                             <button
                               type="button"
+                              role="radio"
+                              aria-checked={formState.cardMode === 'saved'}
                               disabled={isProcessing}
                               onClick={() => {
                                 onUpdateForm({ cardMode: 'saved' });
@@ -458,6 +465,7 @@ export function PaymentTabs({
                                 {errors.savedCardCvv && (
                                   <p
                                     id={`${idPrefix}-saved-cvv-err`}
+                                    role="alert"
                                     className="mt-1 text-[12px] text-[#B91C1C]"
                                   >
                                     {errors.savedCardCvv}
@@ -478,6 +486,8 @@ export function PaymentTabs({
                           >
                             <button
                               type="button"
+                              role="radio"
+                              aria-checked={formState.cardMode === 'new'}
                               disabled={isProcessing}
                               onClick={() => onUpdateForm({ cardMode: 'new' })}
                               className="flex min-h-[44px] w-full items-center gap-2.5 text-left"
@@ -550,6 +560,7 @@ export function PaymentTabs({
                                   {errors.cardNumber && (
                                     <p
                                       id={`${idPrefix}-card-num-err`}
+                                      role="alert"
                                       className="mt-1 text-[12px] text-[#B91C1C]"
                                     >
                                       {errors.cardNumber}
@@ -599,6 +610,7 @@ export function PaymentTabs({
                                     {errors.cardExpiry && (
                                       <p
                                         id={`${idPrefix}-card-exp-err`}
+                                        role="alert"
                                         className="mt-1 text-[12px] text-[#B91C1C]"
                                       >
                                         {errors.cardExpiry}
@@ -647,6 +659,7 @@ export function PaymentTabs({
                                     {errors.cardCvv && (
                                       <p
                                         id={`${idPrefix}-card-cvv-err`}
+                                        role="alert"
                                         className="mt-1 text-[12px] text-[#B91C1C]"
                                       >
                                         {errors.cardCvv}
@@ -692,6 +705,7 @@ export function PaymentTabs({
                                   {errors.cardHolderName && (
                                     <p
                                       id={`${idPrefix}-card-holder-err`}
+                                      role="alert"
                                       className="mt-1 text-[12px] text-[#B91C1C]"
                                     >
                                       {errors.cardHolderName}
@@ -794,6 +808,7 @@ export function PaymentTabs({
                             {errors.selectedBankId && (
                               <p
                                 id={`${idPrefix}-bank-err`}
+                                role="alert"
                                 className="mt-1.5 text-[12px] text-[#B91C1C]"
                               >
                                 {errors.selectedBankId}

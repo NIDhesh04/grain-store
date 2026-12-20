@@ -54,7 +54,7 @@ export function ToastHost({ toasts, onDismiss }: ToastHostProps) {
                   toast.onAction?.();
                   onDismiss(toast.id);
                 }}
-                className="min-h-[36px] shrink-0 rounded-md px-2.5 text-[12px] font-medium text-[#D9381E] transition-colors duration-150 hover:bg-[#D9381E]/[0.08] whitespace-nowrap"
+                className="min-h-[44px] shrink-0 rounded-md px-2.5 text-[12px] font-medium text-[#D9381E] transition-colors duration-150 hover:bg-[#D9381E]/[0.08] whitespace-nowrap"
               >
                 {toast.actionLabel}
               </button>
@@ -64,7 +64,7 @@ export function ToastHost({ toasts, onDismiss }: ToastHostProps) {
               type="button"
               onClick={() => onDismiss(toast.id)}
               aria-label="Dismiss notification"
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-[#5C5A55] transition-colors duration-150 hover:bg-[#EFECE4] hover:text-[#111111]"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-[#5C5A55] transition-colors duration-150 hover:bg-[#EFECE4] hover:text-[#111111]"
             >
               <X className="h-4 w-4" strokeWidth={1.5} />
             </button>

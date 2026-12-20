@@ -267,7 +267,7 @@ export function BagPage() {
           <button
             type="button"
             onClick={() => navigate('/')}
-            className="mb-2 inline-flex min-h-[36px] items-center gap-1.5 text-[12.5px] font-medium text-[#5C5A55] transition-colors duration-150 hover:text-[#111111]"
+            className="mb-2 inline-flex min-h-[44px] items-center gap-1.5 text-[12.5px] font-medium text-[#5C5A55] transition-colors duration-150 hover:text-[#111111]"
           >
             <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
             <span>Continue browsing</span>
@@ -404,7 +404,7 @@ export function BagPage() {
                     <button
                       type="button"
                       onClick={handleRemoveCoupon}
-                      className="min-h-[36px] shrink-0 rounded-md px-2.5 text-[12px] font-medium text-[#D9381E] transition-colors duration-150 hover:bg-[#D9381E]/10 whitespace-nowrap"
+                      className="min-h-[44px] shrink-0 rounded-md px-2.5 text-[12px] font-medium text-[#D9381E] transition-colors duration-150 hover:bg-[#D9381E]/10 whitespace-nowrap"
                     >
                       Remove
                     </button>
@@ -414,7 +414,7 @@ export function BagPage() {
                     <button
                       type="button"
                       onClick={() => navigate('/coupons')}
-                      className="inline-flex min-h-[36px] items-center gap-1 text-[12px] font-medium text-[#15803D] transition-opacity duration-150 hover:opacity-80"
+                      className="inline-flex min-h-[44px] items-center gap-1 text-[12px] font-medium text-[#15803D] transition-opacity duration-150 hover:opacity-80"
                     >
                       <span>Change coupon</span>
                       <ChevronRight className="h-3.5 w-3.5" strokeWidth={1.5} />

@@ -114,7 +114,7 @@ export function BagItemRow({
                 id={variantSelectId}
                 value={variant.id}
                 onChange={(e) => onChangeVariant(item.lineKey, e.target.value)}
-                className="h-10 w-full cursor-pointer appearance-none rounded-lg border border-[#111111]/[0.12] bg-[#F7F5F0] pr-9 pl-3 text-[12.5px] font-medium text-[#111111] transition-colors duration-150 hover:border-[#111111]/[0.24] hover:bg-[#F2EFE9]"
+                className="h-11 w-full cursor-pointer appearance-none rounded-lg border border-[#111111]/[0.12] bg-[#F7F5F0] pr-9 pl-3 text-[12.5px] font-medium text-[#111111] transition-colors duration-150 hover:border-[#111111]/[0.24] hover:bg-[#F2EFE9]"
               >
                 {product.variants.map((option) => (
                   <option

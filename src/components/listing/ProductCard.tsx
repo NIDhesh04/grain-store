@@ -209,9 +209,10 @@ export function ProductCard({
           </span>
         </motion.button>
 
-        {/* Tactile Image Indicator Dots */}
+        {/* Tactile Image Indicator Dots (44x44 touch target around crisp visual dot) */}
         <div
-          className="absolute inset-x-0 bottom-2.5 flex items-center justify-center gap-1.5"
+          role="group"
+          className="absolute inset-x-0 bottom-0 flex items-center justify-center"
           aria-label="Product image view"
         >
           {([0, 1] as const).map((idx) => (
@@ -224,7 +225,7 @@ export function ProductCard({
               }}
               aria-label={idx === 0 ? 'Show primary photo' : 'Show alternate view'}
               aria-pressed={showingIndex === idx}
-              className="inline-flex h-6 w-6 items-center justify-center rounded-full"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full"
             >
               <span
                 className={cn(
@@ -283,7 +284,7 @@ export function ProductCard({
               whileTap={{ scale: 0.98 }}
               onClick={() => onOpenVariants(product)}
               className={cn(
-                'inline-flex min-h-[40px] shrink-0 items-center gap-1 rounded-lg border px-3 text-[12px] font-medium transition-colors duration-150 whitespace-nowrap',
+                'inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-lg border px-3 text-[12px] font-medium transition-colors duration-150 whitespace-nowrap',
                 inStock
                   ? 'border-[#111111]/[0.14] bg-[#FFFFFF] text-[#111111] hover:border-[#111111] hover:bg-[#111111] hover:text-[#FFFFFF]'
                   : 'border-[#111111]/[0.09] bg-[#F2EFE9] text-[#5C5A55] hover:border-[#111111]/[0.2]'

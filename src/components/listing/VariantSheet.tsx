@@ -120,7 +120,9 @@ function VariantSheetDialog({
       window.clearTimeout(focusTimer);
       document.body.style.overflow = originalOverflow;
       document.removeEventListener('keydown', handleKeyDown);
-      previousFocusRef.current?.focus();
+      if (previousFocusRef.current?.isConnected) {
+        previousFocusRef.current.focus();
+      }
     };
   }, [onClose]);
 

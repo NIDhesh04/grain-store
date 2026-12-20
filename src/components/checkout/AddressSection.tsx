@@ -119,6 +119,7 @@ export function AddressSection({
               }
             }}
             aria-expanded={isChanging}
+            aria-controls={`${formIdPrefix}-address-panel`}
             className="min-h-[44px] rounded-md px-3 text-[13px] font-medium text-[#111111] transition-colors duration-150 hover:bg-[#F7F7F8] disabled:cursor-not-allowed disabled:opacity-45"
           >
             {isChanging ? 'Done' : 'Change'}
@@ -161,6 +162,7 @@ export function AddressSection({
         <AnimatePresence initial={false}>
           {isChanging && (
             <motion.div
+              id={`${formIdPrefix}-address-panel`}
               key="address-selector"
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
@@ -263,7 +265,7 @@ export function AddressSection({
                           setIsAddingNew(false);
                           setErrors({});
                         }}
-                        className="min-h-[36px] rounded px-2 text-[12px] font-medium text-[#52525B] hover:text-[#111111]"
+                        className="min-h-[44px] rounded px-2.5 text-[12px] font-medium text-[#52525B] hover:text-[#111111]"
                       >
                         Cancel
                       </button>
@@ -298,6 +300,7 @@ export function AddressSection({
                         {errors.fullName && (
                           <p
                             id={`${formIdPrefix}-name-err`}
+                            role="alert"
                             className="mt-1 text-[12px] text-[#B91C1C]"
                           >
                             {errors.fullName}
@@ -340,6 +343,7 @@ export function AddressSection({
                         {errors.phone && (
                           <p
                             id={`${formIdPrefix}-phone-err`}
+                            role="alert"
                             className="mt-1 text-[12px] text-[#B91C1C]"
                           >
                             {errors.phone}
@@ -375,6 +379,7 @@ export function AddressSection({
                         {errors.line1 && (
                           <p
                             id={`${formIdPrefix}-line1-err`}
+                            role="alert"
                             className="mt-1 text-[12px] text-[#B91C1C]"
                           >
                             {errors.line1}
@@ -431,6 +436,7 @@ export function AddressSection({
                         {errors.city && (
                           <p
                             id={`${formIdPrefix}-city-err`}
+                            role="alert"
                             className="mt-1 text-[12px] text-[#B91C1C]"
                           >
                             {errors.city}
@@ -466,6 +472,7 @@ export function AddressSection({
                         {errors.state && (
                           <p
                             id={`${formIdPrefix}-state-err`}
+                            role="alert"
                             className="mt-1 text-[12px] text-[#B91C1C]"
                           >
                             {errors.state}
@@ -508,6 +515,7 @@ export function AddressSection({
                         {errors.pincode && (
                           <p
                             id={`${formIdPrefix}-pin-err`}
+                            role="alert"
                             className="mt-1 text-[12px] text-[#B91C1C]"
                           >
                             {errors.pincode}

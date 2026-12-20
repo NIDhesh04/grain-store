@@ -124,7 +124,7 @@ export function CouponCard({
                 : `Copy coupon code ${coupon.code}`
             }
             className={cn(
-              'inline-flex min-h-[44px] items-center gap-1.5 rounded-md border px-3 text-[12px] font-medium transition-colors duration-150 whitespace-nowrap sm:min-h-[36px] sm:px-2.5 sm:text-[11.5px]',
+              'inline-flex min-h-[44px] items-center gap-1.5 rounded-md border px-3 text-[12px] font-medium transition-colors duration-150 whitespace-nowrap',
               copied
                 ? 'border-[#15803D]/30 bg-[#ECFDF5] text-[#15803D]'
                 : 'border-[#111111]/[0.09] bg-[#FFFFFF] text-[#5C5A55] hover:border-[#111111]/[0.22] hover:bg-[#F2EFE9] hover:text-[#111111]'
@@ -236,7 +236,7 @@ export function CouponCard({
             aria-expanded={termsOpen}
             aria-controls={termsPanelId}
             onClick={() => setTermsOpen((prev) => !prev)}
-            className="inline-flex min-h-[44px] items-center gap-1 rounded-md px-2.5 text-[12px] font-medium text-[#5C5A55] transition-colors duration-150 hover:bg-[#F2EFE9] hover:text-[#111111] whitespace-nowrap sm:min-h-[36px] sm:px-2"
+            className="inline-flex min-h-[44px] items-center gap-1 rounded-md px-2.5 text-[12px] font-medium text-[#5C5A55] transition-colors duration-150 hover:bg-[#F2EFE9] hover:text-[#111111] whitespace-nowrap"
           >
             <span>{termsOpen ? 'Hide terms' : 'View terms'}</span>
             <ChevronDown
