@@ -2,8 +2,10 @@ import { MotionConfig } from 'framer-motion';
 import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell';
 import { BagPage } from './pages/BagPage';
+import { CheckoutPage } from './pages/CheckoutPage';
 import { CouponsPage } from './pages/CouponsPage';
 import { ListingPage } from './pages/ListingPage';
+import { useStore } from './store/useStore';
 
 interface RoutePlaceholderProps {
   screenCode: string;
@@ -61,6 +63,14 @@ function RoutePlaceholder({ screenCode, title, description }: RoutePlaceholderPr
   );
 }
 
+function CheckoutRouteGuard() {
+  const itemCount = useStore((state) => state.items.length);
+  if (itemCount === 0) {
+    return <Navigate to="/bag" replace />;
+  }
+  return <CheckoutPage />;
+}
+
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
@@ -70,16 +80,7 @@ export default function App() {
             <Route path="/" element={<ListingPage />} />
             <Route path="/bag" element={<BagPage />} />
             <Route path="/coupons" element={<CouponsPage />} />
-            <Route
-              path="/checkout"
-              element={
-                <RoutePlaceholder
-                  screenCode="SCREEN 04 · /checkout"
-                  title="Calm Checkout"
-                  description="Delivery address selection, UPI/Card/Net Banking/COD payment methods, and sticky order summary will mount here."
-                />
-              }
-            />
+            <Route path="/checkout" element={<CheckoutRouteGuard />} />
             <Route
               path="/success"
               element={

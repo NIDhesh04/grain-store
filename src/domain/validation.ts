@@ -1,4 +1,32 @@
-import type { CardNetwork } from '../types/store';
+import type { Address, CardNetwork } from '../types/store';
+
+export interface DeliverySlotOption {
+  id: 'standard' | 'morning' | 'evening';
+  title: string;
+  subtitle: string;
+}
+
+export const DELIVERY_SLOT_OPTIONS: readonly DeliverySlotOption[] = [
+  {
+    id: 'standard',
+    title: 'Standard Dispatch',
+    subtitle: '3–5 business days',
+  },
+  {
+    id: 'morning',
+    title: 'Morning Window',
+    subtitle: '9:00 AM – 1:00 PM',
+  },
+  {
+    id: 'evening',
+    title: 'Evening Window',
+    subtitle: '5:00 PM – 9:00 PM',
+  },
+] as const;
+
+export type AddressFormErrors = Partial<
+  Record<'fullName' | 'phone' | 'line1' | 'city' | 'state' | 'pincode', string>
+>;
 
 export const UPI_REGEX = /^[a-zA-Z0-9._-]{2,256}@[a-zA-Z]{2,64}$/;
 export const UPI_QUICK_APPS = ['Google Pay', 'PhonePe', 'Paytm'] as const;
@@ -291,4 +319,39 @@ export function isValidIndianPhone(phone: string): boolean {
  */
 export function isValidIndianPincode(pincode: string): boolean {
   return /^[1-9]\d{5}$/.test(pincode.trim());
+}
+
+/**
+ * Validates a new Indian shipping address draft before saving to store.
+ */
+export function validateAddressDraft(
+  draft: Omit<Address, 'id'>
+): AddressFormErrors {
+  const errors: AddressFormErrors = {};
+
+  if (draft.fullName.trim().length < 2) {
+    errors.fullName = 'Enter recipient full name (at least 2 characters)';
+  }
+
+  if (!isValidIndianPhone(stripNonDigits(draft.phone))) {
+    errors.phone = 'Enter a valid 10-digit Indian mobile number';
+  }
+
+  if (draft.line1.trim().length < 4) {
+    errors.line1 = 'Enter flat/house number and street address';
+  }
+
+  if (draft.city.trim().length < 2) {
+    errors.city = 'Enter a valid city name';
+  }
+
+  if (draft.state.trim().length < 2) {
+    errors.state = 'Enter a valid state name';
+  }
+
+  if (!isValidIndianPincode(stripNonDigits(draft.pincode))) {
+    errors.pincode = 'Enter a valid 6-digit Indian PIN code';
+  }
+
+  return errors;
 }
