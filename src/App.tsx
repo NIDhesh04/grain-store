@@ -2,6 +2,7 @@ import { MotionConfig } from 'framer-motion';
 import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell';
 import { BagPage } from './pages/BagPage';
+import { CouponsPage } from './pages/CouponsPage';
 import { ListingPage } from './pages/ListingPage';
 
 interface RoutePlaceholderProps {
@@ -68,16 +69,7 @@ export default function App() {
           <Route element={<AppShell />}>
             <Route path="/" element={<ListingPage />} />
             <Route path="/bag" element={<BagPage />} />
-            <Route
-              path="/coupons"
-              element={
-                <RoutePlaceholder
-                  screenCode="SCREEN 03 · /coupons"
-                  title="Coupons & Offers"
-                  description="Available/unavailable coupon split, best-offer badge, and manual code entry will mount here."
-                />
-              }
-            />
+            <Route path="/coupons" element={<CouponsPage />} />
             <Route
               path="/checkout"
               element={
